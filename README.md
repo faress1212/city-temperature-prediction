@@ -1,8 +1,8 @@
-# City Temperature Prediction 🌡️
+# City Temperature Prediction
 
 An end-to-end regression project predicting daily average temperature for major cities worldwide, covering data cleaning, outlier treatment, exploratory data analysis, and model comparison.
 
-## 📌 Project Overview
+## Project Overview
 
 This project builds a complete ML pipeline on a large-scale (~2.9M row) global temperature dataset:
 
@@ -13,7 +13,7 @@ This project builds a complete ML pipeline on a large-scale (~2.9M row) global t
 - Exploratory Data Analysis (distribution, monthly/yearly trends, Month × Year heatmap)
 - Training and comparing 2 regression models
 
-## 🗂️ Project Structure
+## Project Structure
 
 ```
 city-temperature-prediction/
@@ -45,7 +45,7 @@ city-temperature-prediction/
 └── README.md
 ```
 
-## 📊 Dataset
+## Dataset
 
 This project uses the [Daily Temperature of Major Cities dataset](https://www.kaggle.com/datasets/sudalairajkumar/daily-temperature-of-major-cities).
 
@@ -54,18 +54,18 @@ This project uses the [Daily Temperature of Major Cities dataset](https://www.ka
 
 **The dataset is not included in this repo** due to its size. See [`data/raw/README.md`](data/raw/README.md) for download instructions.
 
-## ⚠️ A Note on Missing Values
+## A Note on Missing Values
 
 This dataset uses **`-99`** as a sentinel value for missing `AvgTemperature` readings, rather than a standard blank/NaN. This project converts `-99` to `NaN` at load time (`pd.read_csv(..., na_values=[-99])`) so it's handled correctly by the missing-value imputation step, rather than silently being treated as a real (extremely cold) temperature reading.
 
-## 🤖 Models Compared
+## Models Compared
 
 | Model             | Notes                                                        |
 |--------------------|---------------------------------------------------------------|
 | Decision Tree      | `max_depth=50`, `min_samples_split=5`, `min_samples_leaf=5`   |
 | Random Forest      | 100 trees, trained on a 50,000-row sample for faster iteration |
 
-## 🚀 Getting Started
+## Getting Started
 
 ### 1. Clone the repository
 ```bash
@@ -92,19 +92,19 @@ Or explore the full analysis interactively:
 jupyter notebook notebooks/city_temperature_prediction.ipynb
 ```
 
-## 📈 Key Takeaways
+## Key Takeaways
 
 - Temperature shows clear seasonal patterns (monthly averages) and long-term trends (yearly averages) — both visualized via dedicated EDA plots.
 - Handling sentinel missing-value markers (like `-99`) correctly at load time is critical — otherwise they'd be treated as valid (and wildly incorrect) temperature readings.
 - Random Forest generally outperforms a single Decision Tree by capturing more non-linear geographic and seasonal interactions.
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 - Python
 - Pandas, NumPy
 - Scikit-learn
 - Matplotlib
 
-## 📄 License
+## License
 
 This project is open source and available under the [MIT License](LICENSE).
