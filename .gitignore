@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# OS
+.DS_Store
+
+# Data (large file, not committed)
+data/raw/*.csv
+data/processed/*.csv
+!data/raw/README.md
+
+# Model artifacts
+models/*.pkl
+models/*.joblib
+
+# Reports
+reports/figures/*.png

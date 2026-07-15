@@ -1,0 +1,29 @@
+# Configuration for the City Temperature Prediction project.
+
+data:
+  raw_path: "data/raw/city_temperature.csv"
+  processed_path: "data/processed/city_temperature_cleaned.csv"
+
+preprocessing:
+  exclude_from_outlier_treatment: ["Year", "Month", "Day"]
+  min_valid_year: 1900
+
+split:
+  target_col: "AvgTemperature"
+  test_size: 0.2
+  random_state: 42
+
+models:
+  decision_tree:
+    max_depth: 50
+    min_samples_split: 5
+    min_samples_leaf: 5
+    random_state: 42
+  random_forest:
+    n_estimators: 100
+    random_state: 42
+    sample_size: 50000   # Random Forest trained on a sample for speed
+
+output:
+  model_path: "models/best_model.pkl"
+  figures_path: "reports/figures"
